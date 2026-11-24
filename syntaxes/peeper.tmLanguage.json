@@ -201,13 +201,21 @@
       }
     },
     "function_declaration": {
-      "match": "\\b(fn)\\s+(?:([A-Za-z_][A-Za-z0-9_]*)\\s*(::)\\s*)?([A-Za-z_][A-Za-z0-9_]*)\\b(?:\\s*(<[^<>\\n]*>))?",
+      "comment": "fn name<T>, fn Point::name, fn Box<T>::name<U>: the names after the type are its parameters.",
+      "match": "\\b(fn)\\s+(?:([A-Za-z_][A-Za-z0-9_]*)\\s*(<[^<>\\n]*>)?\\s*(::)\\s*)?([A-Za-z_][A-Za-z0-9_]*)\\b(?:\\s*(<[^<>\\n]*>))?",
       "captures": {
         "1": { "name": "keyword.control.peeper" },
         "2": { "name": "entity.name.type.peeper" },
-        "3": { "name": "keyword.operator.peeper" },
-        "4": { "name": "entity.name.function.peeper" },
-        "5": {
+        "3": {
+          "patterns": [
+            { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "entity.name.type.peeper" },
+            { "include": "#operators" },
+            { "include": "#punctuation" }
+          ]
+        },
+        "4": { "name": "keyword.operator.peeper" },
+        "5": { "name": "entity.name.function.peeper" },
+        "6": {
           "patterns": [
             { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "entity.name.type.peeper" },
             { "include": "#operators" },
