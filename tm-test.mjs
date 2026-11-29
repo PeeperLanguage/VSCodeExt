@@ -25,31 +25,33 @@ const cases = [
   ['a << b >> c ^ d | e & ~f', [['<<', operator], ['>>', operator], ['^', operator], ['|', operator], ['&', operator], ['~', operator]]],
   ['p.* = @x', [['.', delimiter], ['*', operator], ['@', operator]]],
   ['fn f(p: rawptr i32) -> rawptr cstr {}', [['rawptr', builtin], ['i32', builtin], ['cstr', builtin]]],
-  ['Point.{ x = 1 }', [['Point', type], ['.', delimiter], ['{', bracket], ['=', operator]]],
-  ['Box::<i32>.{ value = 1 }', [['Box', type], ['i32', builtin], ['<', operator], ['>', operator]]],
+  ['Point::{ x = 1 }', [['Point', type], ['::', operator], ['{', bracket], ['=', operator]]],
+  ['Box::<i32>::{ value = 1 }', [['Box', type], ['i32', builtin], ['<', operator], ['>', operator]]],
   // Without `::`, `<` compares: no type there.
-  ['Box<i32>.{}', [['Box', plain]]],
-  ['pkg::Point.{}', [['pkg', type], ['Point', type], ['::', operator]]],
-  ['Pkg::Point.{}', [['Pkg', type], ['Point', type], ['::', operator]]],
-  ['Outer::<i32>::Inner::<Point>.{}', [['Outer', type], ['i32', builtin], ['Inner', type], ['Point', type], ['::', operator]]],
-  ['pkg :: Outer::<Box<i32>> :: Inner::<Point>.{}', [['pkg', type], ['Outer', type], ['Box', type], ['Inner', type], ['Point', type], ['::', operator]]],
-  ['pkg::Box::<other::Box<i32>>.{}', [['pkg', type], ['Box', type], ['other', type], ['i32', builtin]]],
-  ['Outer.{ child = Inner.{ x = 1 }, inferred = .{} }', [['Outer', type], ['Inner', type], ['child', 'source.peeper'], ['inferred', 'source.peeper']]],
+  ['Box<i32>::{}', [['Box', plain]]],
+  ['pkg::Point::{}', [['pkg', type], ['Point', type], ['::', operator]]],
+  ['Pkg::Point::{}', [['Pkg', type], ['Point', type], ['::', operator]]],
+  ['Outer::<i32>::Inner::<Point>::{}', [['Outer', type], ['i32', builtin], ['Inner', type], ['Point', type], ['::', operator]]],
+  ['pkg :: Outer::<Box<i32>> :: Inner::<Point>::{}', [['pkg', type], ['Outer', type], ['Box', type], ['Inner', type], ['Point', type], ['::', operator]]],
+  ['pkg::Box::<other::Box<i32>>::{}', [['pkg', type], ['Box', type], ['other', type], ['i32', builtin]]],
+  ['Outer::{ child = Inner::{ x = 1 }, inferred = .{} }', [['Outer', type], ['Inner', type], ['child', 'source.peeper'], ['inferred', 'source.peeper']]],
   ['.{}', [['.', delimiter], ['{', bracket], ['}', bracket]]],
-  ['point.{}', [['point', type]]],
-  ['Point . { x = 1 }', [['Point', type]]],
+  ['point::{}', [['point', type]]],
+  ['Point :: { x = 1 }', [['Point', type]]],
+  // `.` before `{` reads a field: no literal type there.
+  ['point.{ x = 1 }', [['point', plain]]],
   ['.Point{ x = 1 }', [['Point', 'source.peeper']]],
   ['.Box<i32>{ value = 1 }', [['Box', 'source.peeper']]],
   ['.pkg::Point{}', [['Point', 'source.peeper']]],
   ['.Point.{}', [['Point', 'source.peeper']]],
-  ['Box::<Box<i32>>.{}', [['Box', type], ['i32', builtin]]],
-  ['Outer.{ child = .{ x = 1 } }', [['Outer', type], ['child', 'source.peeper'], ['=', operator]]],
+  ['Box::<Box<i32>>::{}', [['Box', type], ['i32', builtin]]],
+  ['Outer::{ child = .{ x = 1 } }', [['Outer', type], ['child', 'source.peeper'], ['=', operator]]],
   ['Point { x = 1 }', [['Point', 'source.peeper']]],
   ['value.field', [['field', 'source.peeper']]],
   ['left < right > other', [['left', 'source.peeper'], ['right', 'source.peeper']]],
-  ['// Point.{}', [['Point', 'comment.line.double-slash.peeper']]],
-  ['"Point.{}"', [['Point', 'string.quoted.double.peeper']]],
-  ['/* Box::<i32>.{} */', [['Box', 'comment.block.peeper']]],
+  ['// Point::{}', [['Point', 'comment.line.double-slash.peeper']]],
+  ['"Point::{}"', [['Point', 'string.quoted.double.peeper']]],
+  ['/* Box::<i32>::{} */', [['Box', 'comment.block.peeper']]],
   ['struct Point { x: i32 }', [['Point', type], ['struct', 'keyword.control.peeper'], ['i32', builtin]]],
   ['fn main() { call() }', [['main', 'entity.name.function.peeper'], ['call', 'entity.name.function.call.peeper']]],
   ['let count = maybe orelse 0;', [['let', 'keyword.control.peeper'], ['orelse', 'keyword.control.peeper'], ['maybe', 'source.peeper']]],
@@ -130,7 +132,7 @@ console.log(`${cases.length} grammar regression cases passed`);
 
 const text = process.argv[2]
   ? await readFile(process.argv[2], 'utf8')
-  : 'Outer.{\n child = Box::<i32>.{\n value = 1\n },\n inferred = .{}\n}\nfn after() {}';
+  : 'Outer::{\n child = Box::<i32>::{\n value = 1\n },\n inferred = .{}\n}\nfn after() {}';
 let ruleStack = tm.INITIAL;
 const counts = {};
 for (const line of text.split('\n')) {

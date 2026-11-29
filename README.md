@@ -14,15 +14,15 @@ Syntax highlighting + LSP integration (hover, go to definition, completion, rena
 
 ## Struct literals
 
-Named literals use `Type.{ ... }`; contextual literals remain `.{ ... }`.
+Named literals use `Type::{ ... }`; contextual literals remain `.{ ... }`.
 Field initializers still use `field = value`:
 
 ```peeper
-Point.{ x = 1, y = 2 }
-Box<i32>.{ value = 1 }
-pkg::Point.{ x = 1, y = 2 }
-Outer.{ child = Point.{ x = 1, y = 2 }, inferred = .{} }
-pkg::Box<Box<i32>>.{ value = Box<i32>.{ value = 1 } }
+Point::{ x = 1, y = 2 }
+Box::<i32>::{ value = 1 }
+pkg::Point::{ x = 1, y = 2 }
+Outer::{ child = Point::{ x = 1, y = 2 }, inferred = .{} }
+pkg::Box::<Box<i32>>::{ value = Box::<i32>::{ value = 1 } }
 ```
 
 Old named spelling `.Point{ ... }` is no longer valid. TextMate highlights

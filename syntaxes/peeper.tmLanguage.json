@@ -225,7 +225,7 @@
       }
     },
     "struct_literal_type": {
-      "match": "(?<![\\w.])\\b([A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*(?<generic><(?:[^<>\\n]|\\g<generic>)*>))?(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*\\g<generic>)?)*)(?=\\s*\\.\\s*\\{)",
+      "match": "(?<![\\w.])\\b([A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*(?<generic><(?:[^<>\\n]|\\g<generic>)*>))?(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*\\g<generic>)?)*)(?=\\s*::\\s*\\{)",
       "captures": {
         "1": {
           "patterns": [
