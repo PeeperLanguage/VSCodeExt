@@ -60,7 +60,7 @@ const cases = [
   ['Slot::Inner::(Shape::Circle::(r)) => {}', [['Slot', type], ['Inner', plain], ['Shape', type], ['Circle', plain], ['r', plain]]],
   ['let a = Maybe::<i32>::Some::(1);', [['Maybe', type], ['i32', builtin], ['Some', plain]]],
   ['let with = 1;', [['with', plain]]],
-  ['let .{ first as head, _ } = pair;', [['let', 'keyword.control.peeper'], ['as', 'keyword.control.peeper'], ['head', 'source.peeper']]],
+  ['let .{ first as head, .. } = pair;', [['let', 'keyword.control.peeper'], ['as', 'keyword.control.peeper'], ['head', 'source.peeper']]],
   ['if &shape is Shape::Circle { }', [['is', 'keyword.control.peeper'], ['Shape', type], ['&', operator]]],
   // Types where they are named: after `:` and `->`, in an alias, and on an array literal.
   ['fn f(p: Point) -> Line {}', [['p', plain], ['Point', type], ['Line', type], ['->', operator]]],
