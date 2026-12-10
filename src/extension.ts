@@ -11,7 +11,7 @@ import {
   ServerOptions,
 } from 'vscode-languageclient/node';
 
-const DOWNLOAD_URL = 'https://github.com/PeeperLanguage/compiler/releases/latest';
+const DOWNLOAD_URL = 'https://github.com/PeeperLanguage/peeper/releases/latest';
 
 let client: LanguageClient | undefined;
 
