@@ -81,6 +81,9 @@ const cases = [
   // A call, with the types it is given after `::`; without `::`, `<` and `>` compare.
   ['let a = Max::<f64>(1, 2.5);', [['Max', 'entity.name.function.call.peeper'], ['f64', builtin], ['<', operator]]],
   ['list::Sum::<u8, &mut [3]Point>();', [['Sum', 'entity.name.function.call.peeper'], ['u8', builtin], ['Point', type]]],
+  // A method's type arguments follow `::` too; a struct pattern's rest is `...`.
+  ['p.With::<f64>(2);', [['With', 'entity.name.function.call.peeper'], ['f64', builtin], ['<', operator]]],
+  ['let .{ ..., z } = p;', [['...', operator], ['z', plain]]],
   ['if big < 10 && big > (2) {}', [['big', plain], ['10', 'constant.numeric.dec.peeper']]],
   ['let x = a < b == c > (d);', [['a', plain]]],
   ['f(a < b, c > (d));', [['a', plain], ['b', plain]]],
