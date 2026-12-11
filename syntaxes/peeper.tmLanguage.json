@@ -8,6 +8,7 @@
     { "include": "#attribute" },
     { "include": "#string" },
     { "include": "#char" },
+    { "include": "#tuple_index" },
     { "include": "#number" },
     { "include": "#constants" },
     { "include": "#type_alias" },
@@ -72,6 +73,10 @@
     "char": {
       "match": "(b?)'([^'\\\\]|\\\\.)'",
       "name": "constant.character.peeper"
+    },
+    "tuple_index": {
+      "comment": "A tuple's part after one `.`, `t.0`, plain as a field name is: digits only, so `t.0.1` is two parts, not a float; `0..5` is a range.",
+      "match": "(?<=[^.]\\.)[0-9]+\\b"
     },
     "number": {
       "patterns": [
@@ -148,6 +153,7 @@
             "4": { "patterns": [{ "include": "#type_name" }] }
           }
         },
+        { "include": "#tuple_index" },
         { "include": "#number" },
         { "include": "#string" },
         { "include": "#operators" },
@@ -168,6 +174,7 @@
     "type_prefix": {
       "patterns": [
         { "include": "#keywords" },
+        { "include": "#tuple_index" },
         { "include": "#number" },
         { "include": "#operators" },
         { "include": "#punctuation" }
@@ -239,6 +246,7 @@
           "patterns": [
             { "include": "#builtin_types" },
             { "include": "#type_name" },
+            { "include": "#tuple_index" },
             { "include": "#number" },
             { "include": "#operators" },
             { "include": "#punctuation" }

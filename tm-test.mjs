@@ -121,6 +121,11 @@ const cases = [
   ['// let p: Point', [['Point', 'comment.line.double-slash.peeper']]],
   ['println("x: Point -> Line");', [['x: Point -> Line', 'string.quoted.double.peeper']]],
   ['let x = values[0] orelse { };', [['orelse', 'keyword.control.peeper']]],
+  // After one `.`, a number is a tuple's part, plain as a field name.
+  ['let y = t.0.1;', [['0', plain], ['1', plain]]],
+  ['let r = 0..5;', [['5', 'constant.numeric.dec.peeper']]],
+  ['let f = 1.5;', [['1.5', 'constant.numeric.dec.peeper']]],
+  ['let (a, [b, _]) = (1, [2, 3]);', [['(', bracket], ['1', 'constant.numeric.dec.peeper']]],
 ];
 for (const [line, checks] of cases) {
   const { tokens } = grammar.tokenizeLine(line, tm.INITIAL);
