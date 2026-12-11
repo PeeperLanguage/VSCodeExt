@@ -62,7 +62,7 @@ const cases = [
   ['let with = 1;', [['with', plain]]],
   ['let .{ first as head, .. } = pair;', [['let', 'keyword.control.peeper'], ['as', 'keyword.control.peeper'], ['head', 'source.peeper']]],
   ['if &shape is Shape::Circle { }', [['is', 'keyword.control.peeper'], ['Shape', type], ['&', operator]]],
-  // Types where they are named: after `:` and `->`, in an alias, and on an array literal.
+  // Types where they are named: after `:` and `->`, and in an alias.
   ['fn f(p: Point) -> Line {}', [['p', plain], ['Point', type], ['Line', type], ['->', operator]]],
   ['let p: Point = q;', [['p', plain], ['Point', type], ['q', plain]]],
   ['let mut p: point = q;', [['p', plain], ['point', type]]],
@@ -99,9 +99,9 @@ const cases = [
   ['type Origin = Point;', [['type', 'keyword.control.peeper'], ['Origin', type], ['=', operator], ['Point', type]]],
   ['type Size = [3]i32;', [['Size', type], ['i32', builtin]]],
   ['struct point { x: i32 }', [['point', type]]],
-  ['let a = [2]Point{ p, q };', [['Point', type], ['a', plain], ['p', plain]]],
-  ['let a = [_]i32{ 1 };', [['i32', builtin]]],
-  ['let a = [1]geometry::Point{ p };', [['geometry', plain], ['Point', type], ['p', plain]]],
+  ['let a: [2]Point = [p, q];', [['Point', type], ['a', plain], ['p', plain]]],
+  ['let a: [1]geometry::Point = [p];', [['geometry', plain], ['Point', type], ['p', plain]]],
+  ['let [first, _, ...] = values;', [['first', plain], ['values', plain]]],
   // What only looks like a type.
   ['for v in 0..end:step {}', [['end', plain], ['step', plain]]],
   ['for v in 0..=end:step {}', [['end', plain], ['step', plain]]],

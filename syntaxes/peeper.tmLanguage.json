@@ -15,7 +15,6 @@
     { "include": "#function_declaration" },
     { "include": "#where_clause" },
     { "include": "#type_annotation" },
-    { "include": "#array_literal_type" },
     { "include": "#keywords" },
     { "include": "#struct_literal_type" },
     { "include": "#builtin_types" },
@@ -164,13 +163,6 @@
         "4": { "patterns": [{ "include": "#type_prefix" }] },
         "5": { "patterns": [{ "include": "#type_path" }] },
         "6": { "patterns": [{ "include": "#type_name" }] }
-      }
-    },
-    "array_literal_type": {
-      "match": "(?<=\\])\\s*((?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\{)",
-      "captures": {
-        "1": { "patterns": [{ "include": "#type_path" }] },
-        "2": { "patterns": [{ "include": "#type_name" }] }
       }
     },
     "type_prefix": {
